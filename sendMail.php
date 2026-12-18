@@ -241,15 +241,18 @@ switch ($_SERVER['REQUEST_METHOD'] ?? '') {
                    . "Telefon:  " . ($phone !== '' ? $phone : '-') . "\r\n\r\n"
                    . "Nachricht:\r\n" . $message;
 
-        // Use site address in From; put sender in Reply-To so replies go to them
+        // From and envelope sender (-f) must be an EXISTING mailbox of the domain: the hoster silently
+        // drops mail() messages from non-existent senders (mail() still returns true).
+        // The visitor's address goes into Reply-To so replies go to them.
+        $sender    = 'info@ms-bauconsult.de';
         $headers   = [];
         $headers[] = 'MIME-Version: 1.0';
         $headers[] = 'Content-Type: text/plain; charset=utf-8';
         $headers[] = 'Content-Transfer-Encoding: 8bit';
-        $headers[] = 'From: no-reply@ms-bauconsult.de';
+        $headers[] = 'From: MS Bauconsult Website <' . $sender . '>';
         $headers[] = 'Reply-To: ' . $email;
 
-        $sent = mail($recipient, $subject, $body, implode("\r\n", $headers));
+        $sent = mail($recipient, $subject, $body, implode("\r\n", $headers), '-f' . $sender);
 
         if ($sent) {
             http_response_code(200);
