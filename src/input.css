@@ -85,6 +85,8 @@ body:has(dialog[open]){overflow:hidden}
 footer :focus-visible{outline-color:#e6ca65}
 [tabindex="-1"]:focus{outline:none}
 main section[id]{scroll-margin-top:6rem}
+  /* Abschnitte unterhalb des ersten Bildschirms erst beim Hinscrollen layouten: halbiert die Renderarbeit beim Laden (TBT) */
+  main section[id]:not(#top) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 @tailwind utilities;

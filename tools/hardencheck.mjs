@@ -336,6 +336,8 @@ groups.targets = async function targets() {
       if (w < 768) states.push(['menu open', async () => openMenu(page)]);
       for (const [name, enter] of states) {
         await page.goto(origin + '/', { waitUntil: 'load' });
+        // content-visibility:auto: nicht gerenderte Abschnitte haben nur Platzhalterhöhe -> Geometrie wie nach vollständigem Rendern messen
+        await page.addStyleTag({ content: "main section[id]{content-visibility:visible!important}" });
         await enter();
         const bad = await page.evaluate((sel) => {
           const vis = (e) => {
