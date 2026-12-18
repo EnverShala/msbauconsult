@@ -22,7 +22,8 @@ fetch "$G/plusjakartasans/OFL.txt" assets/fonts/OFL-PlusJakartaSans.txt 995c7199
 U='U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2013,U+2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+20AC,U+2122,U+2212'
 F='kern,liga,calt,locl,ccmp,mark,mkmk'
 
-sub() { "$PY" -m fontTools.subset "$1" --unicodes="$U" --layout-features="$F" --flavor=woff2 --output-file="$2"; }
-sub "$SRC/JetBrainsMono[wght].ttf" assets/fonts/jbmono.woff2
+sub() { "$PY" -m fontTools.subset "$1" --unicodes="$U" --layout-features="${3:-$F}" --flavor=woff2 --output-file="$2"; }
+# JetBrains Mono ohne liga/calt: die Programmier-Ligaturen (z. B. -> als Pfeil) sind unerwünscht und kosten Shaping-Zeit
+sub "$SRC/JetBrainsMono[wght].ttf" assets/fonts/jbmono.woff2 "kern,locl,ccmp,mark,mkmk"
 sub "$SRC/PlusJakartaSans[wght].ttf" assets/fonts/pjs.woff2
 ls -l assets/fonts

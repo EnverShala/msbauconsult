@@ -1,0 +1,214 @@
+{
+  "navPill@1440": {
+    "backgroundColor": "rgba(239, 236, 230, 0.75)",
+    "borderTopLeftRadius": "16px",
+    "paddingTop": "12px",
+    "paddingLeft": "24px",
+    "borderTopColor": "rgba(223, 220, 211, 0.8)"
+  },
+  "h1@1440": {
+    "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+    "fontSize": "72px",
+    "lineHeight": "72px",
+    "fontWeight": "700",
+    "color": "rgb(26, 28, 32)",
+    "letterSpacing": "-1.8px"
+  },
+  "h1Accent@1440": {
+    "fontStyle": "italic",
+    "fontWeight": "400",
+    "color": "rgb(90, 80, 67)"
+  },
+  "heroBadge@1440": {
+    "paddingTop": "8px",
+    "paddingLeft": "16px",
+    "borderTopLeftRadius": "9999px",
+    "backgroundColor": "rgba(230, 222, 208, 0.8)",
+    "borderTopColor": "rgb(200, 195, 181)",
+    "fontFamily": "\"JetBrains Mono\", monospace"
+  },
+  "spectrumBox@1440": {
+    "borderTopLeftRadius": "24px",
+    "paddingTop": "24px",
+    "backgroundColor": "rgba(239, 236, 230, 0.75)",
+    "borderTopColor": "rgb(200, 195, 181)"
+  },
+  "portraitCard@1440": {
+    "borderTopLeftRadius": "24px",
+    "paddingTop": "32px",
+    "backgroundColor": "rgb(26, 28, 32)",
+    "color": "rgb(239, 236, 230)"
+  },
+  "serviceH3@1440": {
+    "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+    "fontSize": "20px",
+    "fontWeight": "700",
+    "color": "rgb(26, 28, 32)",
+    "lineHeight": "28px"
+  },
+  "sectionH2@1440": {
+    "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+    "fontSize": "48px",
+    "fontWeight": "700",
+    "color": "rgb(26, 28, 32)",
+    "letterSpacing": "-1.2px"
+  },
+  "kicker@1440": {
+    "fontFamily": "\"JetBrains Mono\", monospace",
+    "fontSize": "12px",
+    "letterSpacing": "1.2px",
+    "textTransform": "uppercase",
+    "color": "rgb(104, 92, 76)"
+  },
+  "btnPrimary@1440": {
+    "paddingTop": "14px",
+    "paddingLeft": "32px",
+    "borderTopLeftRadius": "12px",
+    "color": "rgb(239, 236, 230)",
+    "backgroundColor": "rgb(26, 28, 32)",
+    "fontFamily": "\"JetBrains Mono\", monospace",
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "letterSpacing": "0.6px",
+    "textTransform": "uppercase"
+  },
+  "btnSubmit@1440": {
+    "paddingTop": "16px",
+    "paddingLeft": "0px",
+    "borderTopLeftRadius": "12px",
+    "color": "rgb(239, 236, 230)",
+    "backgroundColor": "rgb(26, 28, 32)",
+    "fontFamily": "\"JetBrains Mono\", monospace",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "letterSpacing": "0.6px",
+    "textTransform": "uppercase"
+  },
+  "input@1440": {
+    "backgroundColor": "rgb(244, 241, 234)",
+    "borderTopColor": "rgb(142, 130, 111)",
+    "borderTopLeftRadius": "12px",
+    "fontSize": "12px",
+    "color": "rgb(26, 28, 32)"
+  },
+  "footer@1440": {
+    "backgroundColor": "rgb(26, 28, 32)",
+    "borderTopColor": "rgb(61, 54, 45)",
+    "borderTopWidth": "1px",
+    "paddingTop": "48px",
+    "fontSize": "12px",
+    "color": "rgb(200, 195, 181)",
+    "fontFamily": "\"JetBrains Mono\", monospace"
+  },
+  "body@1440": {
+    "backgroundColor": "rgb(239, 236, 230)",
+    "color": "rgb(26, 28, 32)",
+    "fontFamily": "\"Plus Jakarta Sans\", sans-serif"
+  },
+  "navPill@375": {
+    "backgroundColor": "rgba(239, 236, 230, 0.75)",
+    "borderTopLeftRadius": "16px",
+    "paddingTop": "12px",
+    "paddingLeft": "16px",
+    "borderTopColor": "rgba(223, 220, 211, 0.8)"
+  },
+  "h1@375": {
+    "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+    "fontSize": "36px",
+    "lineHeight": "38.88px",
+    "fontWeight": "700",
+    "color": "rgb(26, 28, 32)",
+    "letterSpacing": "-0.9px"
+  },
+  "h1Accent@375": {
+    "fontStyle": "italic",
+    "fontWeight": "400",
+    "color": "rgb(90, 80, 67)"
+  },
+  "heroBadge@375": {
+    "paddingTop": "8px",
+    "paddingLeft": "16px",
+    "borderTopLeftRadius": "9999px",
+    "backgroundColor": "rgba(230, 222, 208, 0.8)",
+    "borderTopColor": "rgb(200, 195, 181)",
+    "fontFamily": "\"JetBrains Mono\", monospace"
+  },
+  "spectrumBox@375": {
+    "borderTopLeftRadius": "24px",
+    "paddingTop": "24px",
+    "backgroundColor": "rgba(239, 236, 230, 0.75)",
+    "borderTopColor": "rgb(200, 195, 181)"
+  },
+  "portraitCard@375": {
+    "borderTopLeftRadius": "24px",
+    "paddingTop": "32px",
+    "backgroundColor": "rgb(26, 28, 32)",
+    "color": "rgb(239, 236, 230)"
+  },
+  "serviceH3@375": {
+    "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+    "fontSize": "20px",
+    "fontWeight": "700",
+    "color": "rgb(26, 28, 32)",
+    "lineHeight": "28px"
+  },
+  "sectionH2@375": {
+    "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+    "fontSize": "30px",
+    "fontWeight": "700",
+    "color": "rgb(26, 28, 32)",
+    "letterSpacing": "-0.75px"
+  },
+  "kicker@375": {
+    "fontFamily": "\"JetBrains Mono\", monospace",
+    "fontSize": "12px",
+    "letterSpacing": "1.2px",
+    "textTransform": "uppercase",
+    "color": "rgb(104, 92, 76)"
+  },
+  "btnPrimary@375": {
+    "paddingTop": "14px",
+    "paddingLeft": "32px",
+    "borderTopLeftRadius": "12px",
+    "color": "rgb(239, 236, 230)",
+    "backgroundColor": "rgb(26, 28, 32)",
+    "fontFamily": "\"JetBrains Mono\", monospace",
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "letterSpacing": "0.6px",
+    "textTransform": "uppercase"
+  },
+  "btnSubmit@375": {
+    "paddingTop": "16px",
+    "paddingLeft": "0px",
+    "borderTopLeftRadius": "12px",
+    "color": "rgb(239, 236, 230)",
+    "backgroundColor": "rgb(26, 28, 32)",
+    "fontFamily": "\"JetBrains Mono\", monospace",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "letterSpacing": "0.6px",
+    "textTransform": "uppercase"
+  },
+  "input@375": {
+    "backgroundColor": "rgb(244, 241, 234)",
+    "borderTopColor": "rgb(142, 130, 111)",
+    "borderTopLeftRadius": "12px",
+    "fontSize": "12px",
+    "color": "rgb(26, 28, 32)"
+  },
+  "footer@375": {
+    "backgroundColor": "rgb(26, 28, 32)",
+    "borderTopColor": "rgb(61, 54, 45)",
+    "borderTopWidth": "1px",
+    "paddingTop": "48px",
+    "fontSize": "12px",
+    "color": "rgb(200, 195, 181)",
+    "fontFamily": "\"JetBrains Mono\", monospace"
+  },
+  "body@375": {
+    "backgroundColor": "rgb(239, 236, 230)",
+    "color": "rgb(26, 28, 32)",
+    "fontFamily": "\"Plus Jakarta Sans\", sans-serif"
+  }
+}

@@ -333,7 +333,7 @@ groups.targets = async function targets() {
     for (const w of [320, 375, 1024, 1440]) {
       const page = await browser.newPage({ viewport: { width: w, height: 900 } });
       const states = [['page', async () => {}]];
-      if (w < 1024) states.push(['menu open', async () => openMenu(page)]);
+      if (w < 768) states.push(['menu open', async () => openMenu(page)]);
       for (const [name, enter] of states) {
         await page.goto(origin + '/', { waitUntil: 'load' });
         await enter();
@@ -390,7 +390,7 @@ groups.clip = async function clip() {
     for (const w of [320, 360, 375, 414, 768, 1024, 1280, 1440]) {
       const page = await browser.newPage({ viewport: { width: w, height: 900 } });
       const states = [['page', async () => {}]];
-      if (w < 1024) states.push(['menu open', async () => openMenu(page)]);
+      if (w < 768) states.push(['menu open', async () => openMenu(page)]);
       states.push(['datenschutz dialog', async () => openDialog(page, 'datenschutz')]);
       for (const [name, enter] of states) {
         await page.goto(origin + '/', { waitUntil: 'load' });
@@ -423,7 +423,8 @@ groups.clip = async function clip() {
 
 // ---- keyboard-only walkthrough (page.keyboard only, no clicks) ----
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([type="hidden"]):not([tabindex="-1"]):not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
-const GOLD700 = 'rgb(133, 101, 15)';
+// Fokusrahmen 2 px: Anthrazit auf hellen Flächen, Champagner-Hell im dunklen Footer (je >= 3:1, WCAG 1.4.11/2.4.7)
+const RING = { light: 'rgb(26, 28, 32)', dark: 'rgb(230, 202, 101)' };
 const describe = (e) => (e ? `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''}${e.getAttribute && e.getAttribute('href') ? '[' + e.getAttribute('href') + ']' : ''}` : 'null');
 
 // Press Tab until the active element matches selector (cap 120)
@@ -475,15 +476,17 @@ groups.keyboard = async function keyboard() {
         await page.keyboard.press('Tab');
         seen.push(await active(page));
         // outline colour may still be transitioning (transition-all on buttons): poll until settled
-        const ind = await page.waitForFunction((g) => {
-          const cs = getComputedStyle(document.activeElement);
+        const ind = await page.waitForFunction((ring) => {
+          const e = document.activeElement;
+          const cs = getComputedStyle(e);
+          const g = e.closest('footer') ? ring.dark : ring.light;
           return (cs.outlineStyle !== 'none' && cs.outlineColor === g && parseFloat(cs.outlineWidth) >= 2) || cs.boxShadow.includes(g);
-        }, GOLD700, { timeout: 1500 }).then(() => true, () => false);
+        }, RING, { timeout: 1500 }).then(() => true, () => false);
         if (!ind) noRing.push(seen[seen.length - 1]);
       }
       const mismatch = expected.findIndex((x, i) => x !== seen[i]);
       report(mismatch < 0 && !seen.includes('input#f-hp_website'), L(`Tab order equals DOM order (${expected.length} stops), honeypot skipped`), mismatch >= 0 ? `first diff at ${mismatch}: expected ${expected[mismatch]} got ${seen[mismatch]}` : '');
-      report(noRing.length === 0, L('every focused element shows a gold-700 outline or ring'), noRing.join(', '));
+      report(noRing.length === 0, L('every focused element shows a contrasting 2 px focus outline'), noRing.join(', '));
 
       // 3. dialogs: focus trap, Esc, focus return
       for (const [name, opener] of [['impressum', 'footer a[data-dialog="impressum"]'], ['datenschutz', 'footer a[data-dialog="datenschutz"]'], ['datenschutz (form link)', '#contact-form a[data-dialog="datenschutz"]']]) {
@@ -507,8 +510,8 @@ groups.keyboard = async function keyboard() {
         report(closed && back, L(`dialog ${name}: Esc closes, focus returns to opener`), JSON.stringify({ closed, back, now: await active(page) }));
       }
 
-      // 4. menu (below 1024 px)
-      if (w < 1024) {
+      // 4. menu (below 768 px, md breakpoint)
+      if (w < 768) {
         await page.goto(origin + '/', { waitUntil: 'load' });
         const foundToggle = await tabTo(page, '#menu-toggle');
         await page.keyboard.press('Enter');
@@ -544,10 +547,10 @@ groups.keyboard = async function keyboard() {
     const rctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const rpage = await rctx.newPage();
     await rpage.goto(origin + '/', { waitUntil: 'load' });
-    const f = await tabTo(rpage, 'header nav a[href="#contact"]');
+    const f = await tabTo(rpage, 'header nav a[href="#kontakt"]');
     await rpage.keyboard.press('Enter');
     await rpage.waitForTimeout(60);
-    const rm = await rpage.evaluate(() => ({ y: scrollY, top: Math.round(document.getElementById('contact').getBoundingClientRect().top) }));
+    const rm = await rpage.evaluate(() => ({ y: scrollY, top: Math.round(document.getElementById('kontakt').getBoundingClientRect().top) }));
     report(f && rm.y > 0 && Math.abs(rm.top) < 150, 'keyboard reduced-motion: anchor scroll is immediate', JSON.stringify({ f, ...rm }));
     await rctx.close();
   } finally {

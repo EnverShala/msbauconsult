@@ -197,7 +197,7 @@ const groups = {
       const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
       report(bad.length === 0, `paths ${p} no response >= 400`, bad.join(' '));
       report(wrong.length === 0, `paths ${p} no request below /impressum/`, wrong.join(' '));
-      report(bg === 'rgb(251, 251, 249)', `paths ${p} CSS loaded (alabaster)`, bg);
+      report(bg === 'rgb(239, 236, 230)', `paths ${p} CSS loaded (greige-100)`, bg);
       await ctx.close();
     }
   },
@@ -308,17 +308,17 @@ const groups = {
     {
       const ctx = await newContext();
       const page = await ctx.newPage();
-      await page.goto(origin + '/#contact', { waitUntil: 'load' });
+      await page.goto(origin + '/#kontakt', { waitUntil: 'load' });
       await page.waitForFunction(() => location.hash === '', null, { timeout: 3000 }).catch(() => {});
       await page.waitForTimeout(1200);
       const st = await page.evaluate(() => ({
         y: window.scrollY,
-        top: document.getElementById('contact').getBoundingClientRect().top,
+        top: document.getElementById('kontakt').getBoundingClientRect().top,
         vh: window.innerHeight,
         hash: location.hash,
         imp: document.getElementById('dlg-impressum').open || document.getElementById('dlg-datenschutz').open,
       }));
-      report(st.y > 0 && st.top < st.vh && st.top > -st.vh / 2 && st.hash === '' && !st.imp, '/#contact scrolls, hash removed', JSON.stringify(st));
+      report(st.y > 0 && st.top < st.vh && st.top > -st.vh / 2 && st.hash === '' && !st.imp, '/#kontakt scrolls, hash removed', JSON.stringify(st));
       await ctx.close();
     }
     {
@@ -431,7 +431,7 @@ const groups = {
     await inFlight;
     const busy = await page.evaluate(() => {
       const b = document.querySelector('#contact-form button[type="submit"]');
-      return [b.disabled, b.textContent, document.getElementById('contact-form').getAttribute('aria-busy')];
+      return [b.disabled, b.textContent.trim(), document.getElementById('contact-form').getAttribute('aria-busy')];
     });
     report(busy[0] === true && busy[1] === 'Wird gesendet…' && busy[2] === 'true', 'form busy state', JSON.stringify(busy));
     release();
@@ -445,8 +445,8 @@ const groups = {
     const after = await page.evaluate(() => ['name', 'email', 'phone', 'message'].map((k) => document.getElementById('f-' + k).value).join(''));
     report(after === '', 'form reset after success');
     report(server.mails.length === 1 && server.mails[0].phone === '+49 711 123456', 'form mail with phone received', JSON.stringify(server.mails));
-    const btn = await page.evaluate(() => { const b = document.querySelector('#contact-form button[type="submit"]'); return [b.disabled, b.textContent]; });
-    report(btn[0] === false && btn[1] === 'Nachricht senden', 'form button restored');
+    const btn = await page.evaluate(() => { const b = document.querySelector('#contact-form button[type="submit"]'); return [b.disabled, b.textContent.trim(), !!b.querySelector('svg')]; });
+    report(btn[0] === false && btn[1] === 'Nachricht senden' && btn[2], 'form button restored with icon', JSON.stringify(btn));
 
     // Honeypot
     await fillAll();
@@ -531,7 +531,7 @@ const groups = {
     await page.keyboard.press('Escape');
     await page.waitForTimeout(550);
     let y0 = await scrollY(page);
-    await page.click('nav a[href="#services"]');
+    await page.click('nav a[href="#leistungen"]');
     await settle(page, y0);
     const href0 = await page.evaluate(() => location.href);
     report(href0 === origin + '/', 'anchors after /#impressum + close + nav click location is origin + "/"', href0);
@@ -539,24 +539,21 @@ const groups = {
     // Fresh page: nav link
     await page.goto(origin + '/', { waitUntil: 'load' });
     y0 = await scrollY(page);
-    await page.click('nav a[href="#services"]');
+    await page.click('nav a[href="#leistungen"]');
     await settle(page, y0);
     const st = await page.evaluate(() => ({ href: location.href, act: document.activeElement.id }));
     report(st.href === origin + '/', 'anchors nav "Leistungen" leaves no hash', st.href);
-    const t1 = await topOf(page, 'services');
-    report(near(t1, 112, 40), 'anchors #services top near 112 px (scroll-mt-28)', String(t1));
-    report(st.act === 'services', 'anchors focus moves to #services', st.act);
+    const t1 = await topOf(page, 'leistungen');
+    report(near(t1, 96, 30), 'anchors #leistungen top near 96 px (scroll-margin 6rem)', String(t1));
+    report(st.act === 'leistungen', 'anchors focus moves to #leistungen', st.act);
 
-    // Card button
-    const card = page.locator('#services a.btn-secondary').first();
-    await card.scrollIntoViewIfNeeded();
-    const cardHref = await card.getAttribute('href');
+    // Kontakt-Button in der Kopfleiste
     y0 = await scrollY(page);
-    await card.click();
+    await page.click('nav a[href="#kontakt"]');
     await settle(page, y0);
     const st2 = await page.evaluate(() => ({ href: location.href, act: document.activeElement.id }));
-    const t2 = await topOf(page, 'contact');
-    report(cardHref === '#contact' && st2.href === origin + '/' && st2.act === 'contact' && near(t2, 112, 40), 'anchors card button -> #contact, no hash, focus', JSON.stringify({ cardHref, ...st2, t2 }));
+    const t2 = await topOf(page, 'kontakt');
+    report(st2.href === origin + '/' && st2.act === 'kontakt' && near(t2, 96, 30), 'anchors Kontakt button -> #kontakt, no hash, focus', JSON.stringify({ ...st2, t2 }));
 
     // Brand link from a scrolled position
     y0 = await scrollY(page);
@@ -577,7 +574,7 @@ const groups = {
     // Ctrl-click not intercepted
     const dp = await page.evaluate(() => {
       let v = null;
-      const a = document.querySelector('nav a[href="#about"]');
+      const a = document.querySelector('nav a[href="#profil"]');
       document.addEventListener('click', (e) => { v = e.defaultPrevented; e.preventDefault(); }, { once: true });
       a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true, button: 0 }));
       return v;
@@ -589,10 +586,10 @@ const groups = {
     const rctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const rp = await rctx.newPage();
     await rp.goto(origin + '/', { waitUntil: 'load' });
-    await rp.click('nav a[href="#contact"]');
+    await rp.click('nav a[href="#kontakt"]');
     await rp.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-    const rt = await topOf(rp, 'contact');
-    report(near(rt, 112, 40), 'anchors reduced motion jumps instantly', String(rt));
+    const rt = await topOf(rp, 'kontakt');
+    report(near(rt, 96, 30), 'anchors reduced motion jumps instantly', String(rt));
     await rctx.close();
   },
 
@@ -607,12 +604,12 @@ const groups = {
     await page.click('#menu-toggle');
     report((await exp()) === 'true' && (await panelVisible()), 'menu opens, aria-expanded true');
     const links = await page.$$eval('#mobile-menu a', (as) => as.map((a) => a.getAttribute('href') + '|' + a.textContent.trim()));
-    report(links.join() === '#about|Über mich,#services|Leistungen,#waermepumpe|Wärmepumpe,#contact|Kontakt,#contact|Beratung anfragen', 'menu has 4 section links + Beratung anfragen', links.join());
-    report(await page.isVisible('#mobile-menu a.btn-primary'), 'menu "Beratung anfragen" visible at 375');
-    await page.click('#mobile-menu a[href="#services"]');
+    report(links.join() === '#profil|Über mich,#leistungen|Leistungen,#waermepumpe|Wärmepumpen-Check,#kontakt|Kontakt', 'menu has 3 section links + Kontakt', links.join());
+    report(await page.isVisible('#mobile-menu a[href="#kontakt"]'), 'menu "Kontakt" visible at 375');
+    await page.click('#mobile-menu a[href="#leistungen"]');
     await page.waitForTimeout(900);
     const st = await page.evaluate(() => ({ href: location.href, act: document.activeElement.id }));
-    report(!(await panelVisible()) && (await exp()) === 'false' && st.href === origin + '/' && st.act === 'services', 'menu link closes panel, no hash, #services focused', JSON.stringify(st));
+    report(!(await panelVisible()) && (await exp()) === 'false' && st.href === origin + '/' && st.act === 'leistungen', 'menu link closes panel, no hash, #leistungen focused', JSON.stringify(st));
     await page.click('#menu-toggle');
     await page.keyboard.press('Escape');
     const act = await page.evaluate(() => document.activeElement.id);
@@ -629,9 +626,9 @@ const groups = {
       await p.goto(origin + '/', { waitUntil: 'load' });
       const m = await p.evaluate(() => {
         const de = document.documentElement;
-        const pill = document.querySelector('nav > div > div').getBoundingClientRect();
+        const pill = document.querySelector('header nav').getBoundingClientRect();
         const t = document.getElementById('menu-toggle').getBoundingClientRect();
-        const n = [...document.querySelectorAll('nav span')].find((e) => e.textContent === 'MUHAMED SHALA');
+        const n = [...document.querySelectorAll('nav span')].find((e) => e.textContent.trim() === 'MUHAMED SHALA, M.ENG.');
         const lh = parseFloat(getComputedStyle(n).lineHeight);
         return { sw: de.scrollWidth, cw: de.clientWidth, gap: pill.right - t.right, h: n.getBoundingClientRect().height, lh };
       });
@@ -679,7 +676,7 @@ const groups = {
         consentHidden: document.getElementById('wp-consent').hidden,
       };
     });
-    report(w.color === '#85650F' && w.user === 'info@ms-bauconsult.de' && w.ans === 'sie' && w.cls === 'heizreport', 'consent widget container attributes', JSON.stringify(w));
+    report(w.color === '#1A1C20' && w.user === 'info@ms-bauconsult.de' && w.ans === 'sie' && w.cls === 'heizreport', 'consent widget container attributes', JSON.stringify(w));
     report(w.text === 'stub-ok', 'consent widget initialised despite late load (DOMContentLoaded replay)', String(w.text));
     report(w.native, 'consent document.addEventListener native again');
     const after = await page.evaluate(() => ({

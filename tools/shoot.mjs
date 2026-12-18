@@ -11,8 +11,8 @@ if (!pagePath || !outDir || !label) {
 }
 const root = path.resolve(import.meta.dirname, '..');
 const FREEZE_CSS =
-  '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}#hero-canvas{visibility:hidden!important}html{scroll-behavior:auto!important}';
-const MASK_SELECTORS = ['div.h-72', 'nav a.group > div:first-child', 'footer div.w-8.h-8'];
+  '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}#heroCanvas{visibility:hidden!important}html{scroll-behavior:auto!important}';
+const MASK_SELECTORS = ['#top picture', '#profil picture'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function pngSize(buf) {
@@ -74,11 +74,11 @@ try {
 
     if (w === 1440) {
       await page.evaluate(() =>
-        document.querySelectorAll('.spotlight-card')[1].scrollIntoView({ block: 'center' }),
+        document.querySelectorAll('#leistungen h3')[1].parentElement.scrollIntoView({ block: 'center' }),
       );
       await sleep(200);
       const box = await page.evaluate(() => {
-        const r = document.querySelectorAll('.spotlight-card')[1].getBoundingClientRect();
+        const r = document.querySelectorAll('#leistungen h3')[1].parentElement.getBoundingClientRect();
         return { x: r.x, y: r.y };
       });
       await page.mouse.move(box.x + 120, box.y + 90);

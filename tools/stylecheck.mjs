@@ -1,6 +1,6 @@
-// Design-drift guard (replaces pixel parity once texts change).
-// Usage: node tools/stylecheck.mjs index.html --record   (record baseline using OLD selectors)
-//        node tools/stylecheck.mjs index.html            (compare using NEW selectors)
+// Design-drift guard for the greige CAD design: computed styles of key elements vs. a committed baseline.
+// Usage: node tools/stylecheck.mjs index.html --record   (record baseline after an intended design change)
+//        node tools/stylecheck.mjs index.html            (compare)
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from './node_modules/playwright/index.mjs';
@@ -14,31 +14,26 @@ if (!pagePath) {
   process.exit(2);
 }
 const root = path.resolve(import.meta.dirname, '..');
-const BASELINE = path.join(root, '.planning/phases/02-inhalte-neue-sektionen/baseline/styles.json');
+const BASELINE = path.join(import.meta.dirname, 'style-baseline.json');
 const FREEZE_CSS =
-  '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}#hero-canvas{visibility:hidden!important}html{scroll-behavior:auto!important}';
+  '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}#heroCanvas{visibility:hidden!important}html{scroll-behavior:auto!important}';
 
-const BTN = ['paddingTop', 'paddingLeft', 'borderTopColor', 'borderTopWidth', 'borderTopLeftRadius', 'boxShadow', 'color', 'backgroundColor', 'fontWeight'];
-// Deliberate omissions (intentional design changes): hero badge text color (gold-700),
-// kicker color, statValue at 375 (mobile stats change). Everything else must stay identical.
+const BTN = ['paddingTop', 'paddingLeft', 'borderTopLeftRadius', 'color', 'backgroundColor', 'fontFamily', 'fontSize', 'fontWeight', 'letterSpacing', 'textTransform'];
 const KEYS = [
-  { key: 'navPill', old: 'nav > div > div', neu: 'nav > div > div', props: ['backgroundColor', 'borderTopLeftRadius', 'paddingTop', 'paddingLeft', 'boxShadow', 'borderTopColor'] },
-  { key: 'h1', old: 'h1', neu: 'h1', props: ['fontFamily', 'fontSize', 'lineHeight', 'fontWeight', 'color', 'letterSpacing'] },
-  { key: 'shimmer', old: '.shimmer-text-light', neu: '.shimmer-text-light', props: ['animationName', 'backgroundImage', 'fontStyle', 'fontWeight'] },
-  { key: 'heroBadge', old: '.inline-flex.rounded-full.glass-card-light', neu: '.inline-flex.rounded-full.glass-card-light', props: ['paddingTop', 'paddingLeft', 'borderTopLeftRadius', 'backgroundImage', 'borderTopColor'] },
-  { key: 'statValue', old: '.grid.grid-cols-3 > div > div:first-child', neu: '.grid.grid-cols-3 > div > div:first-child', props: ['fontFamily', 'fontSize', 'fontWeight', 'color'], vw: [1440] },
-  { key: 'portraitBox', old: 'div.h-72', neu: 'div.h-72', props: ['width', 'height', 'borderTopLeftRadius'] },
-  { key: 'beam', old: '.border-beam-container', neu: '.border-beam-container', props: ['borderTopLeftRadius', 'paddingTop', 'boxShadow'] },
-  { key: 'serviceCard', old: '.spotlight-card', neu: '.spotlight-card', props: ['paddingTop', 'paddingLeft', 'borderTopLeftRadius', 'backgroundImage', 'boxShadow', 'borderTopColor'] },
-  { key: 'iconTile', old: '.spotlight-card > div:first-child', neu: '.spotlight-card > div:first-child', props: ['width', 'height', 'borderTopLeftRadius', 'backgroundColor', 'color', 'borderTopColor'] },
-  { key: 'serviceH3', old: '.spotlight-card h3', neu: '.spotlight-card h3', props: ['fontFamily', 'fontSize', 'fontWeight', 'color', 'lineHeight'] },
-  { key: 'serviceP', old: '.spotlight-card p', neu: '.spotlight-card p', props: ['fontSize', 'lineHeight', 'color'] },
-  { key: 'sectionH2', old: '#services h2', neu: '#services h2', props: ['fontFamily', 'fontSize', 'fontWeight', 'color'] },
-  { key: 'kicker', old: '#services span.font-mono', neu: '#services span.font-mono', props: ['fontFamily', 'fontSize', 'letterSpacing', 'textTransform', 'fontWeight'] },
-  { key: 'btnPrimary', old: '.vbc-btn-c-primary-light', neu: '.btn-primary', props: BTN },
-  { key: 'btnSecondary', old: '.vbc-btn-c-secondary-light', neu: '.btn-secondary', props: BTN },
-  { key: 'footer', old: 'footer', neu: 'footer', props: ['backgroundColor', 'borderTopColor', 'borderTopWidth', 'paddingTop', 'fontSize', 'color'] },
-  { key: 'body', old: 'body', neu: 'body', props: ['backgroundColor', 'color', 'fontFamily'] },
+  { key: 'navPill', sel: 'nav[aria-label="Hauptnavigation"]', props: ['backgroundColor', 'borderTopLeftRadius', 'paddingTop', 'paddingLeft', 'borderTopColor'] },
+  { key: 'h1', sel: 'h1', props: ['fontFamily', 'fontSize', 'lineHeight', 'fontWeight', 'color', 'letterSpacing'] },
+  { key: 'h1Accent', sel: 'h1 span', props: ['fontStyle', 'fontWeight', 'color'] },
+  { key: 'heroBadge', sel: '#top .font-mono.rounded-full', props: ['paddingTop', 'paddingLeft', 'borderTopLeftRadius', 'backgroundColor', 'borderTopColor', 'fontFamily'] },
+  { key: 'spectrumBox', sel: '#top .greige-glass', props: ['borderTopLeftRadius', 'paddingTop', 'backgroundColor', 'borderTopColor'] },
+  { key: 'portraitCard', sel: '#profil .bg-anthracite', props: ['borderTopLeftRadius', 'paddingTop', 'backgroundColor', 'color'] },
+  { key: 'serviceH3', sel: '#leistungen h3', props: ['fontFamily', 'fontSize', 'fontWeight', 'color', 'lineHeight'] },
+  { key: 'sectionH2', sel: '#leistungen h2', props: ['fontFamily', 'fontSize', 'fontWeight', 'color', 'letterSpacing'] },
+  { key: 'kicker', sel: '#leistungen span.font-mono', props: ['fontFamily', 'fontSize', 'letterSpacing', 'textTransform', 'color'] },
+  { key: 'btnPrimary', sel: '#wp-load', props: BTN },
+  { key: 'btnSubmit', sel: '#contact-form button[type="submit"]', props: BTN },
+  { key: 'input', sel: '#f-name', props: ['backgroundColor', 'borderTopColor', 'borderTopLeftRadius', 'fontSize', 'color'] },
+  { key: 'footer', sel: 'footer', props: ['backgroundColor', 'borderTopColor', 'borderTopWidth', 'paddingTop', 'fontSize', 'color', 'fontFamily'] },
+  { key: 'body', sel: 'body', props: ['backgroundColor', 'color', 'fontFamily'] },
 ];
 
 const server = await startServer(root);
@@ -61,7 +56,7 @@ try {
           const cs = getComputedStyle(el);
           return Object.fromEntries(props.map((p) => [p, cs[p]]));
         },
-        { sel: record ? k.old : k.neu, props: k.props },
+        { sel: k.sel, props: k.props },
       );
     }
     await ctx.close();
@@ -78,7 +73,7 @@ if (record) {
   process.exit(0);
 }
 if (!fs.existsSync(BASELINE)) {
-  console.error('baseline missing: run with --record on the unchanged Phase-1 page first');
+  console.error('baseline missing: run with --record first');
   process.exit(2);
 }
 const base = JSON.parse(fs.readFileSync(BASELINE, 'utf8'));

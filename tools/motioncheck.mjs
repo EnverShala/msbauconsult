@@ -31,12 +31,9 @@ try {
     await sleep(1000);
     const b = await page.screenshot();
     check('reduced-static', Buffer.compare(a, b) === 0);
-    const names = await page.evaluate(() => [
-      getComputedStyle(document.querySelector('.shimmer-text-light')).animationName,
-      getComputedStyle(document.querySelector('.border-beam-container'), '::before').animationName,
-      getComputedStyle(document.querySelector('.animate-pulse')).animationName,
-    ]);
-    check('reduced-anim-none', names.every((n) => n === 'none'));
+    // Keine einzige laufende CSS-Animation (Ping-Punkt im Hero ist motion-safe)
+    const names = await page.evaluate(() => [...document.querySelectorAll('*')].map((el) => getComputedStyle(el).animationName).filter((n) => n !== 'none'));
+    check('reduced-anim-none', names.length === 0);
     await ctx.close();
   }
   // (b) rAF loop + visibility

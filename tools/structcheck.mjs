@@ -29,8 +29,8 @@ check('lang', /<html[^>]*\slang="de"/.test(body));
 check('landmarks', ['<h1', '<main', '<header', '<footer'].every((t) => count(new RegExp(t + '[\\s>]', 'g')) === 1) && /<main[^>]*\sid="main"/.test(body));
 const skip = body.indexOf('<a href="#main"');
 check('skip-link', skip >= 0 && skip < body.indexOf('<header'));
-check('canvas-hidden', /<canvas id="hero-canvas" aria-hidden="true">/.test(body));
-const need = ['top', 'about', 'services', 'waermepumpe', 'contact', 'main', 'contact-form'];
+check('canvas-hidden', /<canvas id="heroCanvas"[^>]*\saria-hidden="true">/.test(body));
+const need = ['top', 'profil', 'leistungen', 'waermepumpe', 'kontakt', 'main', 'contact-form'];
 check('required-ids', need.every((i) => ids.has(i)), 'missing: ' + need.filter((i) => !ids.has(i)).join(','));
 const hrefs = [...body.matchAll(/href="#([^"]*)"/g)].map((m) => m[1]);
 check('anchors', hrefs.every((h) => h && ids.has(h)) && !body.includes('href="#"'), 'dangling: ' + hrefs.filter((h) => !h || !ids.has(h)).join(','));
@@ -116,18 +116,11 @@ for (const m of body.matchAll(/<(?:a|link)\b[^>]*\shref="([^"]+)"/g)) refs.push(
 const local = refs.filter((r) => r && !/^(https?:|#|mailto:|tel:|data:)/.test(r) && r !== '/impressum' && r !== '/datenschutz');
 const missing = local.filter((r) => !fs.existsSync(path.join(pageDir, r.split(/[?#]/)[0].replace(/^\//, ''))));
 check('assets-exist', missing.length === 0, 'missing: ' + missing.join(', '));
-check(
-  'hero-variant-comment',
-  /<!--[\s\S]*?assets\/img\/hero\/hero-1600\.avif[\s\S]*?-->/.test(raw) || fs.existsSync(path.join(root, '.planning/phases/02-inhalte-neue-sektionen/HERO-VARIANT-OMITTED')),
-);
-const services = (body.match(/id="services"[\s\S]*?<\/section>/) || [''])[0];
-const labelBad = [...services.matchAll(/<a\b[^>]*class="[^"]*btn-secondary[^"]*"[^>]*>([\s\S]*?)<\/a>/g)].filter((m) => {
-  const al = (m[0].match(/aria-label="([^"]*)"/) || [])[1];
-  const text = dec(m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
-  return al && !dec(al).startsWith(text);
-});
-check('card-labels', labelBad.length === 0 && count(/spotlight-card/g) === 6, `spotlight-card=${count(/spotlight-card/g)} badLabels=${labelBad.length}`);
-const small = ['text-xs', 'text-[8px]', 'text-[10px]', 'text-[11px]', 'text-sm', 'font-mono'];
-const goldBad = [...body.matchAll(/class="([^"]*)"/g)].map((m) => m[1].split(/\s+/)).filter((c) => (c.includes('text-gold-600') && small.some((s) => c.includes(s))) || c.some((t) => /^hover:text-gold-(500|600)$/.test(t)));
-check('gold-small-text', goldBad.length === 0, `${goldBad.length} elements`);
+// Hero-Hintergrundfoto aktiv (nicht auskommentiert) und dekorativ (alt="")
+check('hero-photo', /<picture\b[^>]*>(?:(?!<\/picture>)[\s\S])*hero-1600\.avif(?:(?!<\/picture>)[\s\S])*<img\b[^>]*\salt=""/.test(body));
+const services = (body.match(/id="leistungen"[\s\S]*?<\/section>/) || [''])[0];
+check('service-cards', count(/<h3[\s>]/g, services) === 6, `h3=${count(/<h3[\s>]/g, services)}`);
+// greige-500 hat auf den hellen Flächen nur ~3:1 (WCAG 1.4.3): nur als Hover zulässig, nie als Text-/Platzhalterfarbe
+const lightBad = [...body.matchAll(/class="([^"]*)"/g)].filter((m) => /(^|\s)(placeholder:)?text-greige-500(\s|$)/.test(m[1]));
+check('no-greige-500-text', lightBad.length === 0, `${lightBad.length} elements`);
 process.exit(fails ? 1 : 0);

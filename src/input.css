@@ -65,7 +65,7 @@ body {
 .legal-dialog__panel{height:100%;overflow-y:auto;overscroll-behavior:contain}
 .legal-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.5rem 2rem;background:rgba(239,236,230,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #dfdcd3}
 .legal-head h2{font-size:1.5rem;font-weight:700;color:#1a1c20;letter-spacing:-.025em}
-.legal-close{display:flex;padding:.5rem;border-radius:.75rem;color:#726655}
+.legal-close{display:flex;padding:.5rem;border-radius:.75rem;color:#685c4c}
 .legal-close:hover{color:#1a1c20;background:#dfdcd3}
 .legal-body{padding:2rem;font-size:.875rem;line-height:1.7;font-weight:300}
 .legal-body section+section{margin-top:2rem}
@@ -74,7 +74,7 @@ body {
 .legal-body strong{font-weight:600;color:#1a1c20}
 .legal-body a{color:#1a1c20;text-decoration:underline;text-underline-offset:3px}
 .legal-addr{font-family:'JetBrains Mono',monospace;font-size:.8125rem;font-weight:400}
-.legal-small{font-size:.75rem;color:#726655}
+.legal-small{font-size:.75rem;color:#685c4c}
 .project-dialog{padding:0;border:0;background:transparent;max-width:42rem;width:calc(100vw - 2rem);overflow:visible;
   opacity:0;transform:translateY(1rem);transition:opacity .3s,transform .3s,overlay .3s allow-discrete,display .3s allow-discrete}
 .project-dialog[open]{opacity:1;transform:none}
@@ -82,7 +82,9 @@ body {
 html:has(dialog[open]){scrollbar-gutter:stable}
 body:has(dialog[open]){overflow:hidden}
 :focus-visible{outline:2px solid #1a1c20;outline-offset:3px}
+footer :focus-visible{outline-color:#e6ca65}
 [tabindex="-1"]:focus{outline:none}
+main section[id]{scroll-margin-top:6rem}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 @tailwind utilities;

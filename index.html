@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="scroll-smooth">
+<html lang="de" class="motion-safe:scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,9 +26,9 @@
     <title>MS Bauconsult – Bau- &amp; Energieberatung in Fellbach</title>
     <link rel="preload" href="/assets/fonts/pjs.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/jbmono.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/main.css?v=969fad9c">
+    <link rel="stylesheet" href="/assets/css/main.css?v=d3c783d2">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <script src="/assets/js/main.js?v=ee037388" defer></script>
+    <script src="/assets/js/main.js?v=34b1f1fa" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -70,8 +70,8 @@
             <a href="#top" class="flex items-center gap-3 group">
                 <span class="w-10 h-10 rounded-xl bg-sand-100 border border-greige-300 flex items-center justify-center shadow-inner group-hover:bg-sand-200 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 412" class="w-6 h-6" aria-hidden="true"><path fill="#1A1C23" d="M190 0.5 1.5 109 190 218ZM1 121 1 302.5 42 326 42 244.5 53 251 53 332.5 126 375 125.5 293 137 298.5 137 381 190 411.5 190 230 100 178 100 261.5 90 256.5 89.5 172Z"/><path fill="#C59B27" d="M200 0 389.5 109 200 218.5ZM388.5 121 200 230 200 352 301 294 301 306 200 364 200 412 389 303 389 186.5 282.5 247 283 235 389 174Z"/></svg></span>
                 <span>
-                    <span class="block text-sm font-bold tracking-tight text-anthracite leading-tight">MUHAMED SHALA, M.ENG.</span>
-                    <span class="block text-[10px] uppercase font-mono tracking-widest text-greige-600">Bau- &amp; Energieberatung</span>
+                    <span class="block text-xs min-[360px]:text-sm whitespace-nowrap font-bold tracking-tight text-anthracite leading-tight">MUHAMED SHALA, M.ENG.</span>
+                    <span class="block text-[10px] uppercase font-mono tracking-wider min-[360px]:tracking-widest whitespace-nowrap text-greige-600">Bau- &amp; Energieberatung</span>
                 </span>
             </a>
 
@@ -450,25 +450,25 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label for="f-name" class="block font-mono text-[10px] uppercase font-bold text-greige-600 mb-1">Ihr Name <span aria-hidden="true">*</span></label>
-                                <input id="f-name" name="name" type="text" required maxlength="100" autocomplete="name" aria-describedby="f-name-err" class="w-full px-4 py-3 rounded-xl bg-sand-100 border border-greige-300 text-anthracite text-xs focus:outline-none focus:border-anthracite">
+                                <input id="f-name" name="name" type="text" required maxlength="100" autocomplete="name" aria-describedby="f-name-err" class="w-full px-4 py-3 rounded-xl bg-sand-100 border border-greige-500 text-anthracite text-xs focus:border-anthracite">
                                 <p id="f-name-err" class="field-err" hidden></p>
                             </div>
                             <div>
                                 <label for="f-email" class="block font-mono text-[10px] uppercase font-bold text-greige-600 mb-1">E-Mail-Adresse <span aria-hidden="true">*</span></label>
-                                <input id="f-email" name="email" type="email" required maxlength="254" autocomplete="email" aria-describedby="f-email-err" class="w-full px-4 py-3 rounded-xl bg-sand-100 border border-greige-300 text-anthracite text-xs focus:outline-none focus:border-anthracite">
+                                <input id="f-email" name="email" type="email" required maxlength="254" autocomplete="email" aria-describedby="f-email-err" class="w-full px-4 py-3 rounded-xl bg-sand-100 border border-greige-500 text-anthracite text-xs focus:border-anthracite">
                                 <p id="f-email-err" class="field-err" hidden></p>
                             </div>
                         </div>
 
                         <div>
                             <label for="f-phone" class="block font-mono text-[10px] uppercase font-bold text-greige-600 mb-1">Telefon (optional)</label>
-                            <input id="f-phone" name="phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" aria-describedby="f-phone-err" class="w-full px-4 py-3 rounded-xl bg-sand-100 border border-greige-300 text-anthracite text-xs focus:outline-none focus:border-anthracite">
+                            <input id="f-phone" name="phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" aria-describedby="f-phone-err" class="w-full px-4 py-3 rounded-xl bg-sand-100 border border-greige-500 text-anthracite text-xs focus:border-anthracite">
                             <p id="f-phone-err" class="field-err" hidden></p>
                         </div>
 
                         <div>
                             <label for="f-message" class="block font-mono text-[10px] uppercase font-bold text-greige-600 mb-1">Nachricht <span aria-hidden="true">*</span></label>
-                            <textarea id="f-message" name="message" rows="4" required maxlength="5000" placeholder="Worum geht es bei Ihrem Projekt?" aria-describedby="f-message-err" class="w-full px-4 py-3 rounded-xl bg-sand-100 border border-greige-300 text-anthracite text-xs placeholder:text-greige-500 focus:outline-none focus:border-anthracite"></textarea>
+                            <textarea id="f-message" name="message" rows="4" required maxlength="5000" placeholder="Worum geht es bei Ihrem Projekt?" aria-describedby="f-message-err" class="w-full px-4 py-3 rounded-xl bg-sand-100 border border-greige-500 text-anthracite text-xs placeholder:text-greige-600 focus:border-anthracite"></textarea>
                             <p id="f-message-err" class="field-err" hidden></p>
                         </div>
 
@@ -496,7 +496,7 @@
     <!-- ================= FOOTER ================= -->
     <footer class="bg-anthracite text-greige-300 py-12 px-6 md:px-12 border-t border-greige-800 font-mono text-xs">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            <a href="#top" class="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne" aria-label="Nach oben">
+            <a href="#top" class="flex items-center gap-3 rounded-lg">
                 <span class="w-9 h-9 rounded-lg bg-greige-100 flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 412" class="w-5 h-5" aria-hidden="true"><path fill="#1A1C23" d="M190 0.5 1.5 109 190 218ZM1 121 1 302.5 42 326 42 244.5 53 251 53 332.5 126 375 125.5 293 137 298.5 137 381 190 411.5 190 230 100 178 100 261.5 90 256.5 89.5 172Z"/><path fill="#C59B27" d="M200 0 389.5 109 200 218.5ZM388.5 121 200 230 200 352 301 294 301 306 200 364 200 412 389 303 389 186.5 282.5 247 283 235 389 174Z"/></svg></span>
                 <span>
                 <span class="text-greige-100 font-bold tracking-tight block">MUHAMED SHALA, M.ENG.</span>

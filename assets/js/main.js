@@ -347,9 +347,11 @@
                 bad.focus();
                 return;
             }
-            const label = button.textContent;
+            // Nur den Text tauschen, das Icon im Button bleibt erhalten
+            const labelEl = button.querySelector('span') || button;
+            const label = labelEl.textContent;
             button.disabled = true;
-            button.textContent = 'Wird gesendet…';
+            labelEl.textContent = 'Wird gesendet…';
             form.setAttribute('aria-busy', 'true');
             setStatus('busy', 'Ihre Nachricht wird gesendet …');
             let abortTimer = 0;
@@ -401,7 +403,7 @@
             } finally {
                 clearTimeout(abortTimer);
                 button.disabled = false;
-                button.textContent = label;
+                labelEl.textContent = label;
                 form.removeAttribute('aria-busy');
             }
         });
