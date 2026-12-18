@@ -38,7 +38,8 @@ jobs:
           # Das Zertifikat des FTP-Servers lautet auf *.hstgr.io: Name fest auf die Server-IP abbilden,
           # damit TLS mit voller Hostnamen-Pruefung laeuft
           echo "82.25.96.74 ftp.hstgr.io" | sudo tee -a /etc/hosts >/dev/null
-          lftp -u "$FTP_USER" --env-password ftp.hstgr.io -e "
+          timeout 10 bash -c '</dev/tcp/ftp.hstgr.io/21' && echo "Port 21 erreichbar" || echo "Port 21 NICHT erreichbar"
+          lftp -d -u "$FTP_USER" --env-password ftp.hstgr.io -e "
             set ftp:ssl-force true;
             set ftp:ssl-protect-data true;
             set ssl:verify-certificate true;
