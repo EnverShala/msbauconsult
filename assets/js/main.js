@@ -1,129 +1,94 @@
 'use strict';
 
 (() => {
-    // Spotlight: Mausposition als CSS-Variablen (Gradient liegt in src/input.css)
-    document.querySelectorAll('.spotlight-card').forEach(card => {
-        card.addEventListener('mousemove', e => {
-            const r = card.getBoundingClientRect();
-            card.style.setProperty('--x', (e.clientX - r.left) + 'px');
-            card.style.setProperty('--y', (e.clientY - r.top) + 'px');
-        });
-    });
-
-    // Hero-Hintergrund: Netz aus Gold-Knoten mit Verbindungslinien, Knoten weichen der Maus aus.
-    // Läuft nur, solange der Hero sichtbar und der Tab aktiv ist; bei reduzierter Bewegung ein statisches Bild.
+    // Hero: Netzknoten, die der Maus ausweichen
     const hero = document.getElementById('top');
-    const canvas = document.getElementById('hero-canvas');
-    const ctx = canvas.getContext('2d');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const LINK = 160, REPEL = 150;
-    const nodes = [];
-    const mouse = { x: -1e4, y: -1e4 };
-    let w = 0, h = 0, raf = 0, inView = true;
+    const canvas = document.getElementById('heroCanvas');
+    if (hero && canvas) {
+        const ctx = canvas.getContext('2d');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const mouse = { x: null, y: null, radius: 180 };
+        let nodes = [], w = 0, h = 0, raf = 0, inView = true;
 
-    function resizeCanvas() {
-        const r = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = r.width;
-        h = r.height;
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const count = Math.round(Math.min(45, Math.max(w < 640 ? 10 : 16, (w * h) / (w < 640 ? 36000 : 28800))));
-        while (nodes.length < count) {
-            nodes.push({
+        const resize = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = canvas.offsetWidth;
+            h = canvas.offsetHeight;
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const count = Math.min(90, Math.floor((w * h) / 16000));
+            nodes = Array.from({ length: count }, () => ({
                 x: Math.random() * w,
                 y: Math.random() * h,
                 vx: (Math.random() - 0.5) * 0.4,
-                vy: (Math.random() - 0.5) * 0.4,
-                r: Math.random() * 2 + 1.5
+                vy: (Math.random() - 0.5) * 0.4
+            }));
+            if (reduceMotion.matches) draw(false);
+        };
+
+        function draw(move) {
+            ctx.clearRect(0, 0, w, h);
+            const link = 130;
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+                    if (d < link) {
+                        const a = 1 - d / link;
+                        ctx.strokeStyle = `rgba(142, 130, 111, ${a * 0.4})`;
+                        ctx.lineWidth = 0.7;
+                        ctx.beginPath();
+                        ctx.moveTo(nodes[i].x, nodes[i].y);
+                        ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            ctx.fillStyle = '#8e826f';
+            nodes.forEach(n => {
+                if (move) {
+                    n.x += n.vx;
+                    n.y += n.vy;
+                    if (n.x < 0 || n.x > w) n.vx *= -1;
+                    if (n.y < 0 || n.y > h) n.vy *= -1;
+                    if (mouse.x !== null) {
+                        const dx = mouse.x - n.x, dy = mouse.y - n.y;
+                        const d = Math.hypot(dx, dy);
+                        if (d < mouse.radius && d > 0) {
+                            const f = (mouse.radius - d) / mouse.radius * 3;
+                            n.x -= (dx / d) * f;
+                            n.y -= (dy / d) * f;
+                        }
+                    }
+                }
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, 2.5, 0, Math.PI * 2);
+                ctx.fill();
             });
         }
-        nodes.length = count;
-        nodes.forEach(n => { n.x = Math.min(n.x, w); n.y = Math.min(n.y, h); });
-        if (reduceMotion.matches) draw(false);
-    }
 
-    function draw(move) {
-        ctx.clearRect(0, 0, w, h);
-        for (let i = 0; i < nodes.length; i++) {
-            const n = nodes[i];
-            if (move) {
-                n.x += n.vx;
-                n.y += n.vy;
-                if (n.x < 0 || n.x > w) n.vx *= -1;
-                if (n.y < 0 || n.y > h) n.vy *= -1;
-                const dx = mouse.x - n.x, dy = mouse.y - n.y;
-                const d = Math.sqrt(dx * dx + dy * dy);
-                if (d < REPEL && d > 0) {
-                    n.x -= (dx / d) * 0.8;
-                    n.y -= (dy / d) * 0.8;
-                }
-            }
-            ctx.beginPath();
-            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-            ctx.fillStyle = '#C59B27';
-            ctx.fill();
-            for (let j = i + 1; j < nodes.length; j++) {
-                const m = nodes[j];
-                const d = Math.sqrt((n.x - m.x) ** 2 + (n.y - m.y) ** 2);
-                if (d < LINK) {
-                    ctx.beginPath();
-                    ctx.moveTo(n.x, n.y);
-                    ctx.lineTo(m.x, m.y);
-                    ctx.strokeStyle = `rgba(197, 155, 39, ${1 - d / LINK})`;
-                    ctx.lineWidth = 0.5;
-                    ctx.stroke();
-                }
-            }
+        const tick = () => { draw(true); raf = requestAnimationFrame(tick); };
+        const start = () => { if (!raf && inView && !document.hidden && !reduceMotion.matches) raf = requestAnimationFrame(tick); };
+        const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+
+        hero.addEventListener('pointermove', e => {
+            const r = canvas.getBoundingClientRect();
+            mouse.x = e.clientX - r.left;
+            mouse.y = e.clientY - r.top;
+        }, { passive: true });
+        hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = null; });
+
+        window.addEventListener('resize', resize);
+        document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([e]) => { inView = e.isIntersecting; inView ? start() : stop(); }).observe(hero);
         }
-    }
+        const onMotion = () => { if (reduceMotion.matches) { stop(); draw(false); } else start(); };
+        if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onMotion);
+        else if (reduceMotion.addListener) reduceMotion.addListener(onMotion);
 
-    function tick() {
-        draw(true);
-        raf = requestAnimationFrame(tick);
+        requestAnimationFrame(() => { resize(); reduceMotion.matches ? draw(false) : start(); });
     }
-
-    function start() {
-        if (!raf && inView && !document.hidden && !reduceMotion.matches) raf = requestAnimationFrame(tick);
-    }
-
-    function stop() {
-        cancelAnimationFrame(raf);
-        raf = 0;
-    }
-
-    hero.addEventListener('pointermove', e => {
-        const r = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - r.left;
-        mouse.y = e.clientY - r.top;
-    }, { passive: true });
-    hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; });
-    window.addEventListener('resize', resizeCanvas);
-    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-    if ('IntersectionObserver' in window) {
-        new IntersectionObserver(([e]) => {
-            inView = e.isIntersecting;
-            inView ? start() : stop();
-        }).observe(hero);
-    }
-    const onMotionChange = () => {
-        if (reduceMotion.matches) {
-            stop();
-            draw(false);
-        } else {
-            start();
-        }
-    };
-    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onMotionChange);
-    else if (reduceMotion.addListener) reduceMotion.addListener(onMotionChange);
-
-    // Setup im ersten Frame: vermeidet erzwungenen Reflow im Script-Task, schont TBT
-    requestAnimationFrame(() => {
-        resizeCanvas();
-        if (reduceMotion.matches) draw(false);
-        else start();
-    });
 
     // Rechtsdialoge (Impressum, Datenschutz): Klick-Delegation, Deep-Links, URL-Bereinigung
     const dialogs = {
@@ -219,7 +184,7 @@
             box.id = 'wp_check_script';
             box.className = 'heizreport';
             box.dataset.heizreportAnsprache = 'sie';
-            box.dataset.primaryColor = '#85650F';
+            box.dataset.primaryColor = '#1A1C20';
             box.dataset.heizreportUser = 'info@ms-bauconsult.de';
             box.tabIndex = -1;
             wpHost.appendChild(box);

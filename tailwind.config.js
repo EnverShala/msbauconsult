@@ -1,30 +1,42 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ['./index.html'],
+  content: ['./index.html', './assets/js/main.js'],
   theme: {
     extend: {
       colors: {
-        alabaster: '#FBFBF9',
-        pearl: '#F3F3EE',
-        'light-card': '#FFFFFF',
-        charcoal: '#1A1C23',
-        slate: {
-          600: '#5A6072',
-          700: '#3D4251',
-          800: '#282C37',
+        greige: {
+          50: '#f8f7f5',
+          100: '#efece6',
+          200: '#dfdcd3',
+          300: '#c8c3b5',
+          400: '#ab9f8c',
+          500: '#8e826f',
+          600: '#726655',
+          700: '#5a5043',
+          800: '#3d362d',
+          900: '#231f1a',
+          950: '#151310',
         },
-        gold: {
-          100: '#FFFDF5',
-          300: '#E5C671',
-          400: '#D4AF37',
-          500: '#C59B27',
-          600: '#9E7A1B',
-          700: '#85650F',
+        sand: {
+          100: '#f4f1ea',
+          200: '#e6ded0',
+          300: '#d5c7b3',
+          400: '#bfae95',
+        },
+        champagne: {
+          DEFAULT: '#d4af37',
+          light: '#e6ca65',
+          soft: '#c5b388',
+        },
+        anthracite: {
+          light: '#2a2d32',
+          DEFAULT: '#1a1c20',
+          dark: '#121316',
         },
       },
       fontFamily: {
-        serif: ['Cinzel', 'serif'],
         sans: ['Plus Jakarta Sans', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
     },
   },

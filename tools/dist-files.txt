@@ -9,11 +9,10 @@ sitemap.xml
 sendMail.php
 assets/css/main.css
 assets/js/main.js
-assets/fonts/cinzel.woff2
 assets/fonts/pjs.woff2
-assets/fonts/pjs-italic.woff2
-assets/fonts/OFL-Cinzel.txt
+assets/fonts/jbmono.woff2
 assets/fonts/OFL-PlusJakartaSans.txt
+assets/fonts/OFL-JetBrainsMono.txt
 assets/img/og.jpg
 assets/img/eee.png
 assets/img/portrait-480.avif

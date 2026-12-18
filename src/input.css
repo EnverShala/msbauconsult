@@ -2,13 +2,6 @@
 @tailwind components;
 
 @font-face {
-  font-family: 'Cinzel';
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url(../fonts/cinzel.woff2) format('woff2');
-}
-@font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;
   font-weight: 200 800;
@@ -16,190 +9,99 @@
   src: url(../fonts/pjs.woff2) format('woff2');
 }
 @font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: italic;
-  font-weight: 400;
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 300 700;
   font-display: swap;
-  src: url(../fonts/pjs-italic.woff2) format('woff2');
+  src: url(../fonts/jbmono.woff2) format('woff2');
 }
 
-    /* Light Luxe Glassmorphism */
-    .glass-light {
-        background: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(212, 175, 55, 0.25);
-    }
-    
-    .glass-card-light {
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 248, 243, 0.95) 100%);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(212, 175, 55, 0.18);
-        box-shadow: 0 20px 40px -15px rgba(26, 28, 35, 0.05);
-    }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #efece6;
+  color: #1a1c20;
+}
 
-    /* Gold Shimmer Text for Light Backgrounds */
-    .shimmer-text-light {
-        background: linear-gradient(90deg, #1A1C23 0%, #C59B27 35%, #D4AF37 50%, #C59B27 65%, #1A1C23 100%);
-        background-size: 200% auto;
-        color: transparent;
-        -webkit-background-clip: text;
-        animation: shimmer 6s linear infinite;
-    }
-    /* Kursive Glyphen ragen über die Inline-Box hinaus → sonst schneidet background-clip den letzten Buchstaben ab */
-    .shimmer-text-light.italic {
-        padding: 0 .15em;
-        margin: 0 -.15em;
-        -webkit-box-decoration-break: clone;
-        box-decoration-break: clone;
-    }
+/* Feines CAD-Raster und Punktraster */
+.bg-cad-grid {
+  background-image:
+    linear-gradient(to right, rgba(142, 130, 111, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(142, 130, 111, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.bg-cad-dots {
+  background-image: radial-gradient(rgba(142, 130, 111, 0.25) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
 
-    @keyframes shimmer {
-        0% { background-position: -200% 0; }
-        100% { background-position: 200% 0; }
-    }
+/* Glas-Karten im warmen Greige */
+.greige-glass {
+  background: rgba(239, 236, 230, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(200, 195, 181, 0.5);
+}
 
-    /* MagicUI Continuous Light Border Beam */
-    .border-beam-container {
-        position: relative;
-        border-radius: inherit;
-        overflow: hidden;
-    }
-    .border-beam-container::before {
-        content: '';
-        position: absolute;
-        inset: -2px;
-        background: conic-gradient(from 0deg, transparent 0%, transparent 70%, #D4AF37 85%, #E5C671 92%, transparent 100%);
-        animation: rotate-beam 5s linear infinite;
-        z-index: 0;
-    }
-    .border-beam-inner {
-        position: relative;
-        z-index: 1;
-        background: #FFFFFF;
-        height: 100%;
-        width: 100%;
-        border-radius: inherit;
-    }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    @keyframes rotate-beam {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
-    }
+.skip{position:absolute;left:1rem;top:-4rem;z-index:100;padding:.75rem 1rem;border-radius:.75rem;background:#1a1c20;color:#efece6;font-size:.875rem}
+.skip:focus{top:1rem}
 
-    /* Light Luxe Buttons */
-    .btn-primary {
-        position: relative;
-        background: #FFFFFF;
-        border: 1px solid rgba(212, 175, 55, 0.6);
-        color: #1A1C23;
-        border-radius: 9999px;
-        padding: 0.875rem 2rem;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.25);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-    }
-    .btn-primary:hover {
-        border-color: #C59B27;
-        transform: translateY(-2px);
-        box-shadow: 0 15px 30px -5px rgba(212, 175, 55, 0.4);
-        color: #85650F; /* gold-700: 4.5:1 */
-    }
+/* Mobiles Menü: Symbol wechselt mit aria-expanded (main.js) */
+#menu-toggle[aria-expanded="true"] .i-open,#menu-toggle[aria-expanded="false"] .i-close{display:none}
 
-    .btn-secondary {
-        position: relative;
-        background: rgba(243, 243, 238, 0.8);
-        border: 1px solid rgba(26, 28, 35, 0.12);
-        color: #3D4251;
-        border-radius: 9999px;
-        padding: 0.875rem 2rem;
-        font-weight: 500;
-        transition: all 0.3s ease;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .btn-secondary:hover {
-        border-color: rgba(212, 175, 55, 0.5);
-        color: #85650F; /* gold-700: 4.5:1 */
-        background: #FFFFFF;
-    }
-
-    .architectural-grid-light {
-        background-size: 50px 50px;
-        background-image: 
-            linear-gradient(to right, rgba(212, 175, 55, 0.06) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
-    }
-
-
-    /* Hero: Knoten-Netz (main.js) über den Verlaufs-Overlays (z-0), unter dem Inhalt (z-10) */
-    #hero-canvas {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 1;
-        opacity: .45;
-        /* Blueprint-Raster direkt auf der Ebene, damit es über den Verläufen sichtbar bleibt */
-        background-size: 50px 50px;
-        background-image:
-            linear-gradient(to right, rgba(197, 155, 39, 0.22) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(197, 155, 39, 0.22) 1px, transparent 1px);
-    }
-    /* Mobil: ohne seitlichen Verlauf wirkt das Raster kräftiger → abschwächen */
-    @media (max-width: 639px) {
-        #hero-canvas { opacity: .32; }
-    }
-
-/* Spotlight-Karten (ersetzt das frühere Inline-Style, CSP) */
-.spotlight-card:hover{background:radial-gradient(600px circle at var(--x,50%) var(--y,50%),rgba(212,175,55,.12),rgba(255,255,255,.95) 40%)}
-
-/* Rechtsdialoge: Slide-in von rechts (native dialog, CSP-kompatibel) */
+/* Native Dialoge (Rechtstexte rechts, Vorhaben-Details mittig), CSP-kompatibel */
 .legal-dialog{margin:0 0 0 auto;padding:0;border:0;height:100dvh;max-height:none;width:min(42rem,100vw);max-width:100vw;
-  background:#fff;color:#1A1C23;overflow:hidden;box-shadow:-20px 0 40px -15px rgba(26,28,35,.25);
+  background:#f8f7f5;color:#3d362d;overflow:hidden;box-shadow:-20px 0 40px -15px rgba(26,28,32,.35);border-left:1px solid #c8c3b5;
   transform:translateX(100%);
   transition:transform .4s ease-out,overlay .4s allow-discrete,display .4s allow-discrete}
 .legal-dialog[open]{transform:none}
 @starting-style{.legal-dialog[open]{transform:translateX(100%)}}
-.legal-dialog::backdrop{background:rgb(26 28 35 / 0);
+.legal-dialog::backdrop,.project-dialog::backdrop{background:rgb(26 28 32 / 0);
   transition:background-color .4s,overlay .4s allow-discrete,display .4s allow-discrete}
-.legal-dialog[open]::backdrop{background:rgb(26 28 35 / .45)}
-@starting-style{.legal-dialog[open]::backdrop{background:rgb(26 28 35 / 0)}}
+.legal-dialog[open]::backdrop,.project-dialog[open]::backdrop{background:rgb(26 28 32 / .8)}
+@starting-style{.legal-dialog[open]::backdrop,.project-dialog[open]::backdrop{background:rgb(26 28 32 / 0)}}
 .legal-dialog__panel{height:100%;overflow-y:auto;overscroll-behavior:contain}
-/* Scroll-Lock ohne JS und ohne Layout-Sprung */
+.legal-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.5rem 2rem;background:rgba(239,236,230,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #dfdcd3}
+.legal-head h2{font-size:1.5rem;font-weight:700;color:#1a1c20;letter-spacing:-.025em}
+.legal-close{display:flex;padding:.5rem;border-radius:.75rem;color:#726655}
+.legal-close:hover{color:#1a1c20;background:#dfdcd3}
+.legal-body{padding:2rem;font-size:.875rem;line-height:1.7;font-weight:300}
+.legal-body section+section{margin-top:2rem}
+.legal-body h3{font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#1a1c20;margin-bottom:.75rem}
+.legal-body p+p{margin-top:.75rem}
+.legal-body strong{font-weight:600;color:#1a1c20}
+.legal-body a{color:#1a1c20;text-decoration:underline;text-underline-offset:3px}
+.legal-addr{font-family:'JetBrains Mono',monospace;font-size:.8125rem;font-weight:400}
+.legal-small{font-size:.75rem;color:#726655}
+.project-dialog{padding:0;border:0;background:transparent;max-width:42rem;width:calc(100vw - 2rem);overflow:visible;
+  opacity:0;transform:translateY(1rem);transition:opacity .3s,transform .3s,overlay .3s allow-discrete,display .3s allow-discrete}
+.project-dialog[open]{opacity:1;transform:none}
+@starting-style{.project-dialog[open]{opacity:0;transform:translateY(1rem)}}
 html:has(dialog[open]){scrollbar-gutter:stable}
 body:has(dialog[open]){overflow:hidden}
-/* Tastaturfokus: gold-700 (5.24:1 auf alabaster), nur :focus-visible */
-:focus-visible{outline:2px solid #85650F;outline-offset:3px}
-/* Programmatische Fokusziele (Sektionen, main) ohne Ring */
+:focus-visible{outline:2px solid #1a1c20;outline-offset:3px}
 [tabindex="-1"]:focus{outline:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 @tailwind utilities;
 
 @media (prefers-reduced-motion: reduce){
-  .legal-dialog,.legal-dialog::backdrop{transition:none}
-  .shimmer-text-light{animation:none;background-position:50% 0}
-  .border-beam-container::before{animation:none}
-  .btn-primary:hover{transform:none}
+  html{scroll-behavior:auto}
+  .legal-dialog,.legal-dialog::backdrop,.project-dialog,.project-dialog::backdrop{transition:none}
 }
 
-/* Kontaktformular: Statusmeldung und Feldzustände (data-state, kein JS-generiertes Tailwind) */
-#form-status[data-state]{border-radius:1rem;padding:.875rem 1rem;margin-top:.25rem}
-#form-status[data-state="success"]{background:#FFFDF5;border:1px solid rgba(212,175,55,.6);color:#1A1C23}
-#form-status[data-state="error"]{background:#fff;border:1px solid #B91C1C;color:#7F1D1D}
-#form-status[data-state="busy"]{background:#fff;border:1px solid rgba(26,28,35,.15);color:#3D4251}
-#contact-form [aria-invalid="true"]{border-color:#B91C1C}
+/* Kontaktformular: Statusmeldung und Feldzustände (data-state) */
+.field-err{margin-top:.375rem;font-size:.75rem;color:#a3261b}
+#form-status[data-state]{border-radius:.75rem;padding:.875rem 1rem;font-size:.75rem}
+#form-status[data-state="success"]{background:#f4f1ea;border:1px solid #d4af37;color:#3d362d}
+#form-status[data-state="error"]{background:#fbeeec;border:1px solid #a3261b;color:#a3261b}
+#form-status[data-state="busy"]{background:#f4f1ea;border:1px solid #c8c3b5;color:#5a5043}
+#contact-form [aria-invalid="true"]{border-color:#a3261b}
 #contact-form button[disabled]{opacity:.7;cursor:progress}
-#contact-form button[disabled]:hover{transform:none}
 
-/* Wärmepumpen-Check (heizreport-Widget im hellen Design) */
-#wp_check_script{color:#1A1C23}
-#wp_check_script .video-container img{border-color:#85650F!important}
-#wp_check_script .result-box button{margin-top:auto!important}
+/* Wärmepumpen-Check (heizreport-Widget) */
 #wp_check_script:focus{outline:none}
+.wp-msg{margin-top:1rem;font-size:.875rem;color:#5a5043}
+.wp-msg--error{color:#a3261b}

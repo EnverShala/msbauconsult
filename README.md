@@ -63,7 +63,7 @@ build.ps1, build.sh   Build (Tailwind-CLI, ?v=-Stempel)
 tailwind.config.js    Tailwind-Konfiguration
 src/input.css         CSS-Quelle (Tailwind-Direktiven, Schriften, eigene Komponenten)
 assets/css/           erzeugtes main.css
-assets/js/            main.js (Spotlight, Hero-Knotennetz, Rechtsdialoge, Navigation, Formular, Wärmepumpen-Check)
+assets/js/            main.js (Hero-Knotennetz, Rechtsdialoge, Navigation, Formular, Wärmepumpen-Check)
 assets/fonts/         selbst gehostete woff2-Schriften
 assets/img/           optimierte Bilder
 dist/                 Deploy-Ausgabe von tools/dist.sh (gitignored)
@@ -73,7 +73,6 @@ tools/dist-files.txt  Upload-Whitelist (einzige Quelle für dist.sh und verify.s
 tools/hardencheck.mjs Header, CSP, Storage, axe, Zielgrößen, Clipping, Tastatur
 tools/lighthouse.mjs  Lighthouse, Median aus 5 Läufen
 tools/assets-src/     Bildquellen für tools/build-images.py
-preview/              Vergleich Hero mit/ohne Foto (nur Entwicklung, nicht deployen)
 ```
 
 ## Prüfung (nur Entwicklung)
@@ -134,9 +133,9 @@ Hinweise:
 - Vor einer Nutzerinteraktion: 0 externe Anfragen (netcheck: 9 Requests, 0 fremd), keine Cookies, kein localStorage/sessionStorage.
 - axe-core 4.14.0: 0 Verstöße bei 375 und 1440 px für Seite, geöffnetes Menü, beide Rechtsdialoge und Formular-Fehlerzustand.
 
-## Hero-Foto (optional)
+## Hero-Foto
 
-Standard ist der Hero ohne Foto. Zum Aktivieren den HTML-Kommentar um den `<picture>`-Block im Hero von `index.html` entfernen, danach `sh build.sh`; `tools/dist.sh` nimmt `assets/img/hero/` dann automatisch mit auf. Der Vergleich liegt in `preview/hero-ohne.png` und `preview/hero-mit.png`.
+Der Hero zeigt ein halbtransparentes Hintergrundfoto (`assets/img/hero/`); `tools/dist.sh` nimmt den Ordner automatisch mit auf, solange der `<picture>`-Block in `index.html` aktiv ist.
 
 
 ## Bekannte Einschränkungen

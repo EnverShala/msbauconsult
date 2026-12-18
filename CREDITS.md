@@ -2,14 +2,14 @@
 
 ## Schriften
 
-- **Cinzel** – Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel).
-  Lizenz: SIL Open Font License 1.1 (`assets/fonts/OFL-Cinzel.txt`).
-  Quelle: github.com/google/fonts/tree/main/ofl/cinzel.
-  Datei: `assets/fonts/cinzel.woff2` (Subset latin, variable Schrift).
+- **JetBrains Mono** – Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono).
+  Lizenz: SIL Open Font License 1.1 (`assets/fonts/OFL-JetBrainsMono.txt`).
+  Quelle: github.com/google/fonts/tree/main/ofl/jetbrainsmono.
+  Datei: `assets/fonts/jbmono.woff2` (Subset latin, variable Schrift).
 - **Plus Jakarta Sans** – Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans).
   Lizenz: SIL Open Font License 1.1 (`assets/fonts/OFL-PlusJakartaSans.txt`).
   Quelle: github.com/google/fonts/tree/main/ofl/plusjakartasans.
-  Dateien: `assets/fonts/pjs.woff2`, `assets/fonts/pjs-italic.woff2` (Subset latin).
+  Datei: `assets/fonts/pjs.woff2` (Subset latin, variable Schrift).
 
 ## Icons
 
