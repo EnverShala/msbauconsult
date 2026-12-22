@@ -107,5 +107,12 @@ main section[id]{scroll-margin-top:6rem}
 
 /* Wärmepumpen-Check (heizreport-Widget) */
 #wp_check_script:focus{outline:none}
+/* Auswahl-Glow im Design-Gold statt des fest eingebauten Blaus */
+#wp_check_script .option.selected{box-shadow:0 0 0 3px rgba(212,175,55,.45),0 0 14px rgba(212,175,55,.35)!important}
+/* Ergebnis-Karten: Icons sind per Inline-Style absolut oben rechts -> Text lief darunter durch.
+   Icon in den Fluss holen (über dem Titel), Farben ans Design, Grau (#7e7e7f) für Kontrast abdunkeln */
+#wp_check_script .result-box,#wp_check_script .info-container,#wp_check_script .success-box{background:#f8f7f5!important;border-color:#1a1c20!important}
+#wp_check_script .result-box>svg{position:static!important;width:40px!important;height:40px!important;fill:#d4af37!important}
+#wp_check_script .result-box>div{color:#3d362d!important;max-width:none!important}
 .wp-msg{margin-top:1rem;font-size:.875rem;color:#5a5043}
 .wp-msg--error{color:#a3261b}

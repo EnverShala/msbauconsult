@@ -70,7 +70,7 @@ if (ld.length === 1) {
     const walk = (o) => (o && typeof o === 'object' ? Object.keys(o).flatMap((k) => [k, ...walk(o[k])]) : []);
     const keys = walk(j);
     ldOk = j['@type'] === 'ProfessionalService' && j.name === 'MS Bauconsult' && j.url === ORIGIN && j.telephone === '+491722321482' && j.email === 'info@ms-bauconsult.de' &&
-      a['@type'] === 'PostalAddress' && a.streetAddress === 'Stettener Str. 24' && a.postalCode === '70734' && a.addressLocality === 'Fellbach' && a.addressCountry === 'DE' &&
+      a['@type'] === 'PostalAddress' && !('streetAddress' in a) && a.postalCode === '70734' && a.addressLocality === 'Fellbach' && a.addressCountry === 'DE' &&
       Boolean(j.areaServed) && f['@type'] === 'Person' && f.name === 'Muhamed Shala' && f.honorificSuffix === 'M.Eng.' &&
       !keys.some((k) => banned.includes(k) || /^openingHours/.test(k));
     ldDetail = 'fields';
