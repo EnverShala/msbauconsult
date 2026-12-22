@@ -127,7 +127,7 @@
   },
   "heroBadge@375": {
     "paddingTop": "8px",
-    "paddingLeft": "16px",
+    "paddingLeft": "12px",
     "borderTopLeftRadius": "9999px",
     "backgroundColor": "rgba(230, 222, 208, 0.8)",
     "borderTopColor": "rgb(200, 195, 181)",

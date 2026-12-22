@@ -559,6 +559,9 @@ const groups = {
     y0 = await scrollY(page);
     await page.click('nav a[href="#top"]');
     await settle(page, y0);
+    // Langer Weg nach oben: content-visibility rendert übersprungene Abschnitte unterwegs, das Scrollen kann
+    // dabei kurz stocken und settle() zu früh enden -> bis zu 4 s auf das tatsächliche Ziel warten
+    await page.waitForFunction(() => window.scrollY < 5, null, { timeout: 4000 }).catch(() => {});
     const st3 = await page.evaluate(() => ({ y: window.scrollY, href: location.href }));
     report(st3.y < 5 && st3.href === origin + '/', 'anchors brand link scrolls to top, no hash', JSON.stringify(st3));
 

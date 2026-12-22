@@ -35,7 +35,8 @@ check('required-ids', need.every((i) => ids.has(i)), 'missing: ' + need.filter((
 const hrefs = [...body.matchAll(/href="#([^"]*)"/g)].map((m) => m[1]);
 check('anchors', hrefs.every((h) => h && ids.has(h)) && !body.includes('href="#"'), 'dangling: ' + hrefs.filter((h) => !h || !ids.has(h)).join(','));
 const title = dec((body.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '');
-check('title', title.length > 0 && title.length <= 60 && ['MS Bauconsult', 'Bau-', 'Energieberatung', 'Fellbach'].every((k) => title.includes(k)), `"${title}" (${title.length})`);
+// Google kürzt Titel nach Pixelbreite (~600 px), nicht nach Zeichen: 65 lässt Luft für "Fellbach bei Stuttgart"
+check('title', title.length > 0 && title.length <= 65 && ['MS Bauconsult', 'Bau-', 'Energieberatung', 'Fellbach'].every((k) => title.includes(k)), `"${title}" (${title.length})`);
 const desc = dec(metaContent('name', 'description') || '');
 check('meta-description', desc.length >= 110 && desc.length <= 155 && desc.includes('Ingenieurbüro') && desc.includes('Bau- und Energieberatung'), `length ${desc.length}`);
 const ORIGIN = 'https://www.ms-bauconsult.de/';

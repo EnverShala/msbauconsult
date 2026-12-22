@@ -23,7 +23,7 @@ const KEYS = [
   { key: 'navPill', sel: 'nav[aria-label="Hauptnavigation"]', props: ['backgroundColor', 'borderTopLeftRadius', 'paddingTop', 'paddingLeft', 'borderTopColor'] },
   { key: 'h1', sel: 'h1', props: ['fontFamily', 'fontSize', 'lineHeight', 'fontWeight', 'color', 'letterSpacing'] },
   { key: 'h1Accent', sel: 'h1 span', props: ['fontStyle', 'fontWeight', 'color'] },
-  { key: 'heroBadge', sel: '#top .font-mono.rounded-full', props: ['paddingTop', 'paddingLeft', 'borderTopLeftRadius', 'backgroundColor', 'borderTopColor', 'fontFamily'] },
+  { key: 'heroBadge', sel: '#top p.font-mono.inline-flex', props: ['paddingTop', 'paddingLeft', 'borderTopLeftRadius', 'backgroundColor', 'borderTopColor', 'fontFamily'] },
   { key: 'spectrumBox', sel: '#top .greige-glass', props: ['borderTopLeftRadius', 'paddingTop', 'backgroundColor', 'borderTopColor'] },
   { key: 'portraitCard', sel: '#profil .bg-anthracite', props: ['borderTopLeftRadius', 'paddingTop', 'backgroundColor', 'color'] },
   { key: 'serviceH3', sel: '#leistungen h3', props: ['fontFamily', 'fontSize', 'fontWeight', 'color', 'lineHeight'] },
